@@ -3,10 +3,7 @@ package agh.po.animals;
 public abstract class Animal {
     protected String name;
     protected int legs;
-    public String getDescription()
-    {
-        return null;
-    }
+    public abstract String getDescription();
 
     public String getName()
     {
@@ -22,5 +19,10 @@ public abstract class Animal {
     {
         this.name = name;
         this.legs = legs;
+    }
+
+    public void makeSound()
+    {
+        System.out.println("Animal sound");
     }
 }

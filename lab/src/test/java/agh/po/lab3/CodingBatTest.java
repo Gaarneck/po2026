@@ -109,8 +109,24 @@ public class CodingBatTest {
 
     @Test
     public void wordLenTest() {
-        {
-            return;
-        }
+        String[] strings = {"apple", "orange", "bannana", "kiwi", "orange", "bannana"};
+        Map<String, Integer> expectedMap = new HashMap<>();
+        expectedMap.put("apple", 5);
+        expectedMap.put("orange", 6);
+        expectedMap.put("bannana", 7);
+        expectedMap.put("kiwi", 4);
+
+        String[] strings2 = {"cat", "dog", "elephant", "cat", "dog"};
+        Map<String, Integer> expectedMap2 = new HashMap<>();
+        expectedMap2.put("cat", 3);
+        expectedMap2.put("dog", 3);
+        expectedMap2.put("elephant", 8);
+
+        String[] strings3 = {};
+        Map<String, Integer> expectedMap3 = new HashMap<>();
+
+        assertEquals(expectedMap, codingBat.wordLen(strings));
+        assertEquals(expectedMap2, codingBat.wordLen(strings2));
+        assertEquals(expectedMap3, codingBat.wordLen(strings3));
     }
 }
