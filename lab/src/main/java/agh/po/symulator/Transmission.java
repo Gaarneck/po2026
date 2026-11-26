@@ -1,5 +1,6 @@
 package agh.po.symulator;
 import agh.po.symulator.Component;
+import agh.po.symulator.Clutch;
 
 public class Transmission extends Component
 {
@@ -17,11 +18,19 @@ public class Transmission extends Component
 
     void shiftUp()
     {
+        if (!clutch.isEngaged)
+        {
+            throw new IllegalArgumentException("Engine died! Call mechanic. Your transmission doesn't exist anymore.");
+        }
         this.gear++;
     }
 
     void shiftDown()
     {
+        if (!clutch.isEngaged)
+        {
+            throw new IllegalArgumentException("Engine died! Call mechanic. Your transmission doesn't exist anymore.");
+        }
         this.gear--;
     }
 }

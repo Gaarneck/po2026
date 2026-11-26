@@ -24,8 +24,14 @@ public class Car
         Engine engine = new Engine(12000, "Porsche", "GT3RSB6-24V" );
         Clutch clutch = new Clutch("Bosch", "PoteznaDwumasa");
         Transmission transmission = new Transmission(8, clutch, "Bosch", "HK812RS");
-        Position position = new Position(69, 420);
+        Position position = new Position(1, 1);
         Car car = new Car(engine, transmission, position);
-    }
+        Position target = new Position(5, 5);
+        while (position.x != target.x && position.y != target.y)
+        {
+            position.move(1, 5, target);
+            System.out.println(position.x + ", " + position.y);
+        }
 
+    }
 }

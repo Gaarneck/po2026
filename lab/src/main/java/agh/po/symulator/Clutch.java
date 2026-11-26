@@ -3,10 +3,10 @@ import agh.po.symulator.Component;
 
 public class Clutch extends Component
 {
-    boolean isActive;
+    public boolean isEngaged;
     boolean clutchState()
     {
-        return isActive;
+        return isEngaged;
     }
     public Clutch(String vendor, String model)
     {
