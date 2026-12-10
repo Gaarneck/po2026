@@ -16,7 +16,7 @@ public class Transmission extends Component
         this.model = model;
     }
 
-    void shiftUp()
+    public void shiftUp()
     {
         if (!clutch.isEngaged)
         {
@@ -25,12 +25,17 @@ public class Transmission extends Component
         this.gear++;
     }
 
-    void shiftDown()
+    public void shiftDown()
     {
         if (!clutch.isEngaged)
         {
             throw new IllegalArgumentException("Engine died! Call mechanic. Your transmission doesn't exist anymore.");
         }
         this.gear--;
+    }
+
+    public Clutch getClutch()
+    {
+        return this.clutch;
     }
 }

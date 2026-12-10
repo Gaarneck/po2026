@@ -14,9 +14,31 @@ public class Car
         this.position = position;
     }
 
-    boolean ignition()
+    public Transmission getTransmission()
     {
-        return false;
+        return this.transmission;
+    }
+
+    boolean ignition = false;
+
+    public boolean getIgnition()
+    {
+        return ignition;
+    }
+
+    public void startEngine()
+    {
+        ignition = true;
+    }
+
+    public void stopEngine()
+    {
+        ignition = false;
+    }
+
+    public Engine getEngine()
+    {
+        return this.engine;
     }
 
     public static void main(String[] args)
