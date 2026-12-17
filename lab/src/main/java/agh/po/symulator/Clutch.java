@@ -1,26 +1,26 @@
 package agh.po.symulator;
-import agh.po.symulator.Component;
 
 public class Clutch extends Component
 {
-    boolean isEngaged = false;
-    public boolean clutchState()
+    boolean isPressed = false;
+
+    public Clutch(String vendor, String model, double price, double weight)
     {
-        return isEngaged;
-    }
-    public void engage()
-    {
-        isEngaged = true;
+        super(vendor, model, price, weight);
     }
 
-    public void disengage()
+    public boolean isPressed()
     {
-        isEngaged = false;
+        return isPressed;
     }
 
-    public Clutch(String vendor, String model)
+    public void press()
     {
-        this.vendor = vendor;
-        this.model = model;
+        isPressed = true;
+    }
+
+    public void release()
+    {
+        isPressed = false;
     }
 }

@@ -1,47 +1,65 @@
 package agh.po.symulator;
-import agh.po.symulator.Component;
 
 public class Engine extends Component
 {
+    public static final int IDLE_RPM = 800;
+
     int RPM;
     int maxRPM;
     boolean isRunning;
 
-    public Engine(int maxRPM, String vendor, String model)
+    public Engine(int maxRPM, String vendor, String model, double price, double weight)
     {
+        super(vendor, model, price, weight);
+        if (maxRPM <= IDLE_RPM)
+        {
+            throw new IllegalArgumentException("Maksymalne obroty muszą być większe niż obroty jałowe (" + IDLE_RPM + ")");
+        }
         this.maxRPM = maxRPM;
-        this.vendor = vendor;
-        this.model = model;
     }
 
-    boolean engineState()
+    public void start()
+    {
+        isRunning = true;
+        RPM = IDLE_RPM;
+    }
+
+    public void stop()
+    {
+        isRunning = false;
+        RPM = 0;
+    }
+
+    public boolean engineState()
     {
         return isRunning;
     }
 
     public void increaseRPM(int increment)
     {
-        if (this.RPM + increment >= this.maxRPM)
+        if (!isRunning)
         {
-            this.RPM = this.maxRPM;
-            throw new IllegalArgumentException("Engine damage danger: High RPM!");
+            return;
         }
-        else
-        {
-            this.RPM += increment;
-        }
+        RPM = Math.min(RPM + increment, maxRPM);
     }
 
     public void decreaseRPM(int decrement)
     {
-        if (this.RPM - decrement < 1000)
+        if (!isRunning)
         {
-            this.RPM = 0;
-            throw new IllegalArgumentException("Engined died: Low RPM!");
+            return;
         }
-        else
-        {
-            this.RPM -= decrement;
-        }
+        RPM = Math.max(RPM - decrement, IDLE_RPM);
+    }
+
+    public int getRPM()
+    {
+        return RPM;
+    }
+
+    public int getMaxRPM()
+    {
+        return maxRPM;
     }
 }
